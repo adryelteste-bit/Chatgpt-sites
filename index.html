@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frame — Criador de Sites</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">F</span> frame<span class="brand-muted">studio</span></a>
+    <div class="project-name" id="topProjectName">Projeto sem título</div>
+    <div class="top-actions">
+      <button class="btn ghost" id="saveBtn">Salvar</button>
+      <button class="btn primary" id="publishBtn">Publicar ↗</button>
+    </div>
+  </header>
+
+  <main class="app">
+    <aside class="sidebar">
+      <div class="side-tabs">
+        <button class="tab active" data-panel="elements">Elementos</button>
+        <button class="tab" data-panel="layers">Camadas</button>
+      </div>
+      <section id="elementsPanel">
+        <p class="eyebrow">ADICIONAR AO FRAME</p>
+        <div class="element-grid">
+          <button class="element" data-add="heading"><b>Tt</b><span>Título</span></button>
+          <button class="element" data-add="text"><b>¶</b><span>Texto</span></button>
+          <button class="element" data-add="button"><b>▭</b><span>Botão</span></button>
+          <button class="element" data-add="image"><b>▧</b><span>Imagem</span></button>
+          <button class="element" data-add="card"><b>▤</b><span>Card</span></button>
+          <button class="element" data-add="divider"><b>—</b><span>Divisor</span></button>
+          <button class="element" data-add="spacer"><b>↕</b><span>Espaço</span></button>
+          <button class="element" data-add="video"><b>▶</b><span>Vídeo</span></button>
+        </div>
+        <p class="eyebrow section-gap">ESTILOS PRONTOS</p>
+        <button class="preset" data-preset="hero">✦ Hero moderno <span>Aplicar</span></button>
+        <button class="preset" data-preset="dark">◐ Tema escuro <span>Aplicar</span></button>
+        <button class="preset" data-preset="gradient">◈ Gradiente <span>Aplicar</span></button>
+        <p class="hint">Dica: selecione um elemento no frame para editar suas propriedades.</p>
+      </section>
+      <section id="layersPanel" hidden>
+        <p class="eyebrow">ELEMENTOS DO PROJETO</p>
+        <div id="layersList" class="layers-list"></div>
+      </section>
+      <div class="sidebar-footer">FRAME STUDIO <span>v1.0</span></div>
+    </aside>
+
+    <section class="workspace">
+      <div class="toolbar">
+        <div class="crumb"><span>Meu projeto</span><b>/</b><strong>Início</strong></div>
+        <div class="view-controls">
+          <button class="icon-btn" id="zoomOut" title="Diminuir zoom">−</button>
+          <span id="zoomLabel">100%</span>
+          <button class="icon-btn" id="zoomIn" title="Aumentar zoom">+</button>
+          <span class="tool-divider"></span>
+          <button class="icon-btn active" id="desktopView" title="Desktop">▰</button>
+          <button class="icon-btn" id="mobileView" title="Celular">▯</button>
+        </div>
+      </div>
+      <div class="canvas-area">
+        <div class="canvas-label">FRAME 01 <span>•</span> PÁGINA INICIAL</div>
+        <div id="siteFrame" class="site-frame">
+          <div class="empty-state" id="emptyState">
+            <div class="empty-icon">✦</div>
+            <h2>Seu site começa aqui.</h2>
+            <p>Adicione elementos pelo painel ao lado ou aplique um estilo pronto.</p>
+            <button class="btn primary" id="starterBtn">Adicionar título + texto</button>
+          </div>
+        </div>
+      </div>
+      <div class="statusbar"><span><i class="status-dot"></i> Todas as alterações ficam neste navegador</span><span id="selectionStatus">Nenhum elemento selecionado</span></div>
+    </section>
+
+    <aside class="inspector">
+      <div class="inspector-head"><div><p class="eyebrow">PERSONALIZAÇÃO</p><h3 id="inspectorTitle">Página</h3></div><span class="sliders">☷</span></div>
+      <div id="pageProperties">
+        <label>Cor de fundo</label><div class="color-row"><input type="color" id="bgColor" value="#ffffff"><span id="bgColorText">#ffffff</span></div>
+        <label>Fonte do site</label><select id="fontFamily"><option value="Inter, Arial, sans-serif">Inter / Arial</option><option value="Georgia, serif">Georgia</option><option value="'Trebuchet MS', sans-serif">Trebuchet</option></select>
+        <label>Arredondamento padrão</label><input type="range" id="roundness" min="0" max="32" value="12">
+        <div class="tip-box">Selecione um item no frame para editar texto, tamanho, cor e efeitos.</div>
+      </div>
+      <div id="elementProperties" hidden>
+        <label>Texto / conteúdo</label><textarea id="contentInput" rows="3"></textarea>
+        <label>Cor do texto</label><div class="color-row"><input type="color" id="textColor" value="#202435"><span id="textColorText">#202435</span></div>
+        <label>Tamanho</label><div class="range-line"><input type="range" id="fontSize" min="10" max="64" value="24"><span id="fontSizeText">24px</span></div>
+        <label>Alinhamento</label><div class="segmented"><button data-align="left">Esq.</button><button data-align="center">Centro</button><button data-align="right">Dir.</button></div>
+        <label>Efeitos</label>
+        <div class="effect-list">
+          <label class="check"><input type="checkbox" id="shadowEffect"> Sombra suave</label>
+          <label class="check"><input type="checkbox" id="glowEffect"> Brilho</label>
+          <label class="check"><input type="checkbox" id="fadeEffect"> Entrada suave</label>
+        </div>
+        <label>Espaçamento</label><input type="range" id="paddingSize" min="0" max="48" value="8">
+        <button class="btn danger full" id="deleteElement">Excluir elemento</button>
+      </div>
+    </aside>
+  </main>
+
+  <dialog id="saveDialog" class="modal">
+    <form method="dialog" id="saveForm">
+      <div class="modal-top"><span class="modal-icon">▣</span><button class="close" value="cancel">×</button></div>
+      <p class="eyebrow">SALVAR PROJETO</p><h2>Guarde seu trabalho.</h2>
+      <label>Nome do projeto</label><input id="projectName" required maxlength="60" placeholder="Meu primeiro site">
+      <label>Quem pode ver?</label>
+      <div class="visibility-options">
+        <label class="visibility selected"><input type="radio" name="visibility" value="public" checked><span>🌐</span><span><b>Público</b><small>Qualquer pessoa poderá acessar quando publicado.</small></span></label>
+        <label class="visibility"><input type="radio" name="visibility" value="private"><span>🔒</span><span><b>Privado</b><small>Disponível somente neste navegador por enquanto.</small></span></label>
+        <label class="visibility disabled"><input type="radio" name="visibility" value="selected" disabled><span>👥</span><span><b>Somente escolhidos</b><small>Em breve</small></span></label>
+      </div>
+      <p class="modal-note">O projeto será salvo neste dispositivo. Para compartilhar, use Publicar e exporte o site.</p>
+      <button class="btn primary full" value="save">Salvar projeto</button>
+    </form>
+  </dialog>
+
+  <dialog id="publishDialog" class="modal">
+    <form method="dialog" id="publishForm">
+      <div class="modal-top"><span class="modal-icon">↗</span><button class="close" value="cancel">×</button></div>
+      <p class="eyebrow">PUBLICAÇÃO</p><h2>Seu site está quase no ar.</h2>
+      <p class="publish-copy">Antes de publicar, confirme que você tem permissão para usar todos os textos, imagens, marcas e outros materiais incluídos no projeto.</p>
+      <label class="agreement"><input type="checkbox" id="agreeTerms"><span>Li e concordo. Tenho autorização para publicar o conteúdo deste site e não estou violando direitos de terceiros.</span></label>
+      <div class="publish-warning" id="publishWarning">Marque a confirmação para continuar.</div>
+      <button class="btn primary full" id="confirmPublish" value="publish">Confirmar e preparar publicação</button>
+    </form>
+  </dialog>
+
+  <dialog id="resultDialog" class="modal">
+    <form method="dialog">
+      <div class="modal-top"><span class="modal-icon success">✓</span><button class="close" value="close">×</button></div>
+      <p class="eyebrow">SITE EXPORTADO</p><h2>Seu arquivo está pronto!</h2>
+      <p class="publish-copy">Baixe o arquivo HTML. Para criar um endereço público que qualquer pessoa possa abrir, envie esse arquivo para um serviço de hospedagem, como GitHub Pages.</p>
+      <a id="downloadSite" class="btn primary full download-link" download="meu-site.html">Baixar meu site</a>
+      <div class="tip-box">O endereço público é criado pela hospedagem, não apenas pelo editor. Este projeto não envia seus arquivos para a internet automaticamente.</div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
